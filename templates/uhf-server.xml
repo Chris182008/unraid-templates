@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>uhf-server</Name>
+  <Repository>solidpixel/uhf-server:latest</Repository>
+  <Registry>https://hub.docker.com/r/solidpixel/uhf-server/</Registry>
+  <Network>bridge</Network>
+  <Shell>custom</Shell>
+  <PostArgs>uhf-server</PostArgs>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/swapplications/uhf-server-dist</Support>
+  <Project>https://github.com/swapplications/uhf-server-dist</Project>
+  <Overview>UHF Server is a self-hosted backend system designed to stream, capture, and record IPTV media feeds. Perfect for scheduling DVR recordings from your favorite playlists.</Overview>
+  <Category>MediaApp:Video MediaApp:Other Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/unraid/unraid-community-apps-starter/main/icon.svg</Icon>
+  <Config Name="Web API Port" Target="8000" Default="8000" Mode="tcp" Description="The default port used to access the UHF Server API." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+  <Config Name="Appdata Config Path" Target="/var/lib/uhf-server" Default="/mnt/user/appdata/uhf-server" Mode="rw" Description="Container persistent configuration data and local database." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/uhf-server</Config>
+  <Config Name="DVR Recordings Path" Target="/var/lib/uhf-server/recordings" Default="/mnt/user/DVR/" Mode="rw" Description="Path where scheduled DVR recordings and media files will be saved." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/DVR/</Config>
+</Container>
